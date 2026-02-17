@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MosFoot - Любительский футбол в Москве</title>
+    <title>MosFoot - Футбольное сообщество</title>
     <style>
         /* ===== БАЗОВЫЕ СТИЛИ ===== */
         * {
@@ -169,176 +169,6 @@
             line-height: 1.7;
         }
         
-        .content ul {
-            padding-left: 20px;
-            margin-bottom: 15px;
-        }
-        
-        .content li {
-            margin-bottom: 10px;
-            color: #475569;
-        }
-        
-        .content ol {
-            padding-left: 20px;
-            margin-bottom: 15px;
-        }
-        
-        /* ===== БЛОКИ НА ГЛАВНОЙ СТРАНИЦЕ ===== */
-        .blocks-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-top: 30px;
-        }
-
-        .block {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #3b82f6;
-        }
-
-        .block h3 {
-            color: #1a365d;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 20px;
-        }
-
-        .block h3 i {
-            color: #3b82f6;
-        }
-
-        .block-content {
-            padding: 15px;
-            background: #f8fafc;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-
-        /* Заголовки блоков */
-        .block-title {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .block-title a {
-            color: #3b82f6;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: color 0.3s ease;
-        }
-
-        .block-title a:hover {
-            color: #60a5fa;
-        }
-
-        /* Блок текущих турниров */
-        .tournaments-block .block-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .tournament-item {
-            background: #f1f5f9;
-            padding: 15px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid #e2e8f0;
-        }
-
-        .tournament-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border-color: #3b82f6;
-        }
-
-        .tournament-item h4 {
-            margin: 0 0 10px 0;
-            font-size: 16px;
-            color: #1a365d;
-        }
-
-        .tournament-status {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-
-        /* Блок предстоящих матчей */
-        .matches-block .block-content {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .match-item {
-            background: #f1f5f9;
-            padding: 15px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid #e2e8f0;
-        }
-
-        .match-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            border-color: #3b82f6;
-        }
-
-        .match-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            align-items: center;
-        }
-
-        .match-time {
-            font-weight: 600;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .match-status {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        /* Цветовые индикаторы статусов */
-        .status-scheduled {
-            background: #dbeafe;
-            color: #1d4ed8;
-        }
-
-        .status-live {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-
-        .status-finished {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-
-        .status-postponed {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
         /* ===== ФУТЕР ===== */
         footer {
             text-align: center;
@@ -378,25 +208,271 @@
             .content {
                 padding: 20px;
             }
-            
-            .blocks-container {
-                grid-template-columns: 1fr;
-            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== ШАПКА САЙТА ===== -->
+    <header class="header">
+        <div class="main-menu">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <h1>MosFoot</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#">Моя статистика</a></li>
+                    <li><a href="#">Игроки</a></li>
+                    <li><a href="#">Команды</a></li>
+                    <li><a href="#">Игры</a></li>
+                    <li><a href="#">Турниры</a></li>
+                    <li><a href="#">Статистика</a></li>
+                    <li><a href="#">Достижения</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-register">Регистрация</button>
+                <button class="btn btn-login">Вход</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="container">
+        <div class="page-title">
+            <h2>Добро пожаловать в MosFoot</h2>
+            <p>Футбольное статистическое сообщество для игроков и команд</p>
+        </div>
+        
+        <div class="content">
+            <h3>Что такое MosFoot?</h3>
+            <p>MosFoot - это платформа для учёта статистики футбольных матчей, турниров, игроков и команд с возможностью детального анализа и визуализации данных.</p>
+            <p>С помощью MosFoot вы сможете:</p>
+            <ul>
+                <li>Добавлять матчи и турниры</li>
+                <li>Следить за статистикой игроков и команд</li>
+                <li>Участвовать в рейтингах</li>
+                <li>Просматривать результаты и достижения</li>
+                <li>Создавать и управлять своими командами</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <p>&copy; 2026 MosFoot - Футбольное статистическое сообщество</p>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MosFoot - Футбольное сообщество</title>
+    <style>
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        @media (max-width: 480px) {
-            .logo h1 {
-                font-size: 20px;
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #0f294d 100%);
+            color: #1f2937;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* ===== ШАПКА САЙТА ===== */
+        .header {
+            background: linear-gradient(135deg, #0f294d 0%, #1a365d 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .main-nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .main-nav a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+        
+        .main-nav a.active {
+            background: rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            color: white;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-login {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-login:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            color: white;
+        }
+        
+        .page-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-title p {
+            color: #9ca3af;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .content h3 {
+            color: #1a365d;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .content p {
+            margin-bottom: 15px;
+            color: #475569;
+            line-height: 1.7;
+        }
+        
+        /* ===== ФУТЕР ===== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 14px;
+            background: rgba(15, 41, 77, 0.9);
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+                gap: 15px;
             }
             
-            .main-nav a {
-                font-size: 13px;
-                padding: 6px 10px;
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
             }
             
-            .btn {
-                padding: 8px 15px;
-                font-size: 13px;
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .page-title h2 {
+                font-size: 26px;
+            }
+            
+            .content {
+                padding: 20px;
             }
         }
     </style>
@@ -432,7 +508,7 @@
     <div class="container">
         <div class="page-title">
             <h2>Добро пожаловать в MosFoot</h2>
-            <p>Статистика игроков и команд нашего сообщества </p>
+            <p>Футбольное статистическое сообщество для игроков и команд</p>
         </div>
         
         <div class="content">
@@ -447,121 +523,11 @@
                 <li>Создавать и управлять своими командами</li>
             </ul>
         </div>
-        
-        <div class="content">
-            <h3>Быстрый старт</h3>
-            <p>Чтобы начать работу с MosFoot, вам нужно:</p>
-            <ol>
-                <li>Зарегистрироваться на сайте</li>
-                <li>Создать свою команду</li>
-                <li>Добавить игроков в команду</li>
-                <li>Начать добавлять матчи и турниры</li>
-            </ol>
-            <p>Вы также можете:</p>
-            <ul>
-                <li>Смотреть статистику других игроков и команд</li>
-                <li>Участвовать в голосовании за лучших игроков</li>
-                <li>Следить за текущими турнирами и матчами</li>
-            </ul>
-        </div>
-        
-        <!-- ===== БЛОКИ НА ГЛАВНОЙ СТРАНИЦЕ ===== -->
-        <div class="blocks-container">
-            <!-- Текущие турниры -->
-            <div class="block tournaments-block">
-                <div class="block-title">
-                    <h3><i class="fas fa-trophy"></i> Текущие турниры</h3>
-                    <a href="#">Посмотреть все →</a>
-                </div>
-                <div class="block-content">
-                    <div class="tournament-item">
-                        <h4>Чемпионат Москвы</h4>
-                        <div class="tournament-status status-live">В процессе</div>
-                        <p><strong>Дата:</strong> 12.02.2026 - 28.02.2026</p>
-                        <p><strong>Команд:</strong> 16</p>
-                    </div>
-                    <div class="tournament-item">
-                        <h4>Кубок Москвы</h4>
-                        <div class="tournament-status status-scheduled">Запланирован</div>
-                        <p><strong>Дата:</strong> 15.02.2026 - 01.03.2026</p>
-                        <p><strong>Команд:</strong> 8</p>
-                    </div>
-                    <div class="tournament-item">
-                        <h4>Регулярный сезон</h4>
-                        <div class="tournament-status status-finished">Завершен</div>
-                        <p><strong>Дата:</strong> 10.02.2026 - 14.02.2026</p>
-                        <p><strong>Команд:</strong> 12</p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Предстоящие матчи -->
-            <div class="block matches-block">
-                <div class="block-title">
-                    <h3><i class="fas fa-calendar"></i> Предстоящие матчи</h3>
-                    <a href="#">Посмотреть все →</a>
-                </div>
-                <div class="block-content">
-                    <div class="match-item">
-                        <div class="match-header">
-                            <div class="match-time">Завтра, 13.02.2026 | 19:00</div>
-                            <div class="match-status status-scheduled">Запланирован</div>
-                        </div>
-                        <h4>Команда А vs Команда Б</h4>
-                        <p><strong>Чемпионат Москвы</strong></p>
-                    </div>
-                    <div class="match-item">
-                        <div class="match-header">
-                            <div class="match-time">Послезавтра, 14.02.2026 | 20:00</div>
-                            <div class="match-status status-scheduled">Запланирован</div>
-                        </div>
-                        <h4>Команда В vs Команда Г</h4>
-                        <p><strong>Кубок Москвы</strong></p>
-                    </div>
-                    <div class="match-item">
-                        <div class="match-header">
-                            <div class="match-time">15.02.2026 | 18:30</div>
-                            <div class="match-status status-scheduled">Запланирован</div>
-                        </div>
-                        <h4>Команда Д vs Команда Е</h4>
-                        <p><strong>Регулярный сезон</strong></p>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Текущие матчи -->
-            <div class="block matches-block">
-                <div class="block-title">
-                    <h3><i class="fas fa-running"></i> Текущие матчи</h3>
-                    <a href="#">Посмотреть все →</a>
-                </div>
-                <div class="block-content">
-                    <div class="match-item">
-                        <div class="match-header">
-                            <div class="match-time">Сейчас, 19:00</div>
-                            <div class="match-status status-live">В процессе</div>
-                        </div>
-                        <h4>Команда А 2:1 Команда Б</h4>
-                        <p><strong>Чемпионат Москвы</strong></p>
-                        <p><strong>Голы:</strong> Иванов (15'), Петров (45')</p>
-                    </div>
-                    <div class="match-item">
-                        <div class="match-header">
-                            <div class="match-time">Сейчас, 18:30</div>
-                            <div class="match-status status-live">В процессе</div>
-                        </div>
-                        <h4>Команда В 1:0 Команда Г</h4>
-                        <p><strong>Кубок Москвы</strong></p>
-                        <p><strong>Голы:</strong> Сидоров (30')</p>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
     
     <!-- ===== ФУТЕР ===== -->
     <footer>
-        <p>&copy; 2026 MosFoot - Любительский футбол в Москве</p>
+        <p>&copy; 2026 MosFoot - Футбольное статистическое сообщество</p>
     </footer>
 </body>
 </html>

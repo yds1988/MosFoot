@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игроки - MosFoot</title>
+    <style>
+        /* ===== БАЗОВЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #0f294d 100%);
+            color: #1f2937;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* ===== ШАПКА САЙТА ===== */
+        .header {
+            background: linear-gradient(135deg, #0f294d 0%, #1a365d 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .main-nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .main-nav a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+        
+        .main-nav a.active {
+            background: rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            color: white;
+        }
+        
+        .btn-login {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* ===== КОНТЕНТ СТРАНИЦЫ ===== */
+        .page-header {
+            text-align: center;
+            margin: 40px 0;
+            color: white;
+        }
+        
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-header p {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #1a365d;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        
+        /* ===== ТАБЛИЦА ИГРОКОВ ===== */
+        .players-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .players-table th {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .players-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        
+        .players-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        .players-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .player-rating {
+            display: inline-block;
+            padding: 5px 12px;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .player-position {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        
+        /* ===== ФУТЕР ===== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 14px;
+            background: rgba(15, 41, 77, 0.9);
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .players-table {
+                font-size: 14px;
+            }
+            
+            .players-table th,
+            .players-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== ШАПКА САЙТА ===== -->
+    <header class="header">
+        <div class="main-menu">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <h1>MosFoot</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#" class="active">Игроки</a></li>
+                    <li><a href="teams.html">Команды</a></li>
+                    <li><a href="matches.html">Игры</a></li>
+                    <li><a href="tournaments.html">Турниры</a></li>
+                    <li><a href="#">Статистика</a></li>
+                    <li><a href="#">Достижения</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-register">Регистрация</button>
+                <button class="btn btn-login">Вход</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Игроки сообщества</h1>
+            <p>Список всех зарегистрированных игроков MosFoot с рейтингами и статистикой</p>
+        </div>
+        
+        <div class="content">
+            <h2>📊 Список игроков</h2>
+            <table class="players-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Имя</th>
+                        <th>Амплуа</th>
+                        <th>Возраст</th>
+                        <th>Команда</th>
+                        <th>Рейтинг</th>
+                        <th>Матчи</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Иванов Алексей</td>
+                        <td><span class="player-position">Нападающий</span></td>
+                        <td>28</td>
+                        <td>Москва-1</td>
+                        <td><span class="player-rating">⭐ 9.2</span></td>
+                        <td>45</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Петров Сергей</td>
+                        <td><span class="player-position">Полузащитник</span></td>
+                        <td>25</td>
+                        <td>Москва-2</td>
+                        <td><span class="player-rating">⭐ 8.9</span></td>
+                        <td>42</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Сидоров Дмитрий</td>
+                        <td><span class="player-position">Защитник</span></td>
+                        <td>30</td>
+                        <td>ЦСКА-М</td>
+                        <td><span class="player-rating">⭐ 8.5</span></td>
+                        <td>40</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Козлов Андрей</td>
+                        <td><span class="player-position">Вратарь</span></td>
+                        <td>27</td>
+                        <td>Спартак-М</td>
+                        <td><span class="player-rating">⭐ 8.3</span></td>
+                        <td>38</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Смирнов Михаил</td>
+                        <td><span class="player-position">Универсал</span></td>
+                        <td>24</td>
+                        <td>Динамо-М</td>
+                        <td><span class="player-rating">⭐ 8.1</span></td>
+                        <td>35</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="margin-top: 20px; color: #64748b; font-size: 14px;">
+                📌 Всего игроков в сообществе: <strong>156</strong> | Показано: <strong>5</strong>
+            </p>
+        </div>
+        
+        <div class="content">
+            <h2>🔍 Фильтры и поиск</h2>
+            <p>Здесь будет форма для поиска и фильтрации игроков по параметрам:</p>
+            <ul style="margin-left: 20px; margin-top: 10px; color: #475569;">
+                <li>Поиск по имени</li>
+                <li>Фильтр по амплуа</li>
+                <li>Фильтр по команде</li>
+                <li>Сортировка по рейтингу</li>
+                <li>Сортировка по количеству матчей</li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <h2>📈 Топ-5 бомбардиров</h2>
+            <table class="players-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Игрок</th>
+                        <th>Команда</th>
+                        <th>Голы</th>
+                        <th>Матчи</th>
+                        <th>Среднее</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Иванов Алексей</td>
+                        <td>Москва-1</td>
+                        <td>32</td>
+                        <td>45</td>
+                        <td>0.71</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Смирнов Михаил</td>
+                        <td>Динамо-М</td>
+                        <td>28</td>
+                        <td>35</td>
+                        <td>0.80</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Петров Сергей</td>
+                        <td>Москва-2</td>
+                        <td>24</td>
+                        <td>42</td>
+                        <td>0.57</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Козлов Андрей</td>
+                        <td>Спартак-М</td>
+                        <td>20</td>
+                        <td>38</td>
+                        <td>0.53</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Сидоров Дмитрий</td>
+                        <td>ЦСКА-М</td>
+                        <td>18</td>
+                        <td>40</td>
+                        <td>0.45</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <p>&copy; 2026 MosFoot - Футбольное статистическое сообщество</p>
+    </footer>
+</body>
+</html>

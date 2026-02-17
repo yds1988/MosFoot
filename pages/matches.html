@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матчи - MosFoot</title>
+    <style>
+        /* ===== БАЗОВЫЕ СТИЛИ (как в предыдущих страницах) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a365d 0%, #0f294d 100%);
+            color: #1f2937;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f294d 0%, #1a365d 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .main-nav a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .main-nav a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+        
+        .main-nav a.active {
+            background: rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        
+        .btn-register {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            color: white;
+        }
+        
+        .btn-login {
+            background: rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .page-header {
+            text-align: center;
+            margin: 40px 0;
+            color: white;
+        }
+        
+        .page-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-header p {
+            color: #9ca3af;
+            font-size: 16px;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .content h2 {
+            color: #1a365d;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        
+        /* ===== КАРТОЧКИ МАТЧЕЙ ===== */
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .match-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        
+        .match-card.live {
+            border-color: #ef4444;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        }
+        
+        .match-info {
+            flex: 1;
+        }
+        
+        .match-teams {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 8px;
+        }
+        
+        .match-meta {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .match-score {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .match-score .score {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        .match-score.live .score {
+            color: #ef4444;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .match-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .status-live {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .status-scheduled {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        
+        .status-finished {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        /* ===== ТАБЛИЦА МАТЧЕЙ ===== */
+        .matches-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .matches-table th {
+            background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .matches-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        
+        .matches-table tr:hover {
+            background: #f8fafc;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 14px;
+            background: rgba(15, 41, 77, 0.9);
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .main-menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .match-card {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .match-score {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== ШАПКА САЙТА ===== -->
+    <header class="header">
+        <div class="main-menu">
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <h1>MosFoot</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="players.html">Игроки</a></li>
+                    <li><a href="teams.html">Команды</a></li>
+                    <li><a href="#" class="active">Игры</a></li>
+                    <li><a href="tournaments.html">Турниры</a></li>
+                    <li><a href="#">Статистика</a></li>
+                    <li><a href="#">Достижения</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-register">Регистрация</button>
+                <button class="btn btn-login">Вход</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+    <div class="container">
+        <div class="page-header">
+            <h1>Матчи сообщества</h1>
+            <p>Список всех проведённых и предстоящих матчей MosFoot с результатами и статистикой</p>
+        </div>
+        
+        <div class="content">
+            <h2>🔴 Матчи в прямом эфире</h2>
+            <div class="matches-list">
+                <div class="match-card live">
+                    <div class="match-info">
+                        <span class="match-status status-live">🔴 В ПРОЦЕССЕ</span>
+                        <div class="match-teams">Москва-1 vs Москва-2</div>
+                        <div class="match-meta">🏆 Чемпионат Москвы | 🏟️ СК "Олимпийский" | 65'</div>
+                    </div>
+                    <div class="match-score live">
+                        <div class="score">2:1</div>
+                    </div>
+                </div>
+                
+                <div class="match-card live">
+                    <div class="match-info">
+                        <span class="match-status status-live">🔴 В ПРОЦЕССЕ</span>
+                        <div class="match-teams">ЦСКА-М vs Спартак-М</div>
+                        <div class="match-meta">🏆 Кубок Москвы | 🏟️ ФОК "Зоркий" | 32'</div>
+                    </div>
+                    <div class="match-score live">
+                        <div class="score">1:0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>📅 Предстоящие матчи</h2>
+            <div class="matches-list">
+                <div class="match-card">
+                    <div class="match-info">
+                        <span class="match-status status-scheduled">📅 ЗАВТРА</span>
+                        <div class="match-teams">Динамо-М vs Локомотив-М</div>
+                        <div class="match-meta">🏆 Чемпионат Москвы | 🏟️ СК "Лужники" | 13.02.2026, 19:00</div>
+                    </div>
+                    <div class="match-score">
+                        <div class="score">-:-</div>
+                    </div>
+                </div>
+                
+                <div class="match-card">
+                    <div class="match-info">
+                        <span class="match-status status-scheduled">📅 14.02.2026</span>
+                        <div class="match-teams">Торпедо-М vs Рубин-М</div>
+                        <div class="match-meta">🏆 Кубок Москвы | 🏟️ ФОК "Янтарь" | 14.02.2026, 20:00</div>
+                    </div>
+                    <div class="match-score">
+                        <div class="score">-:-</div>
+                    </div>
+                </div>
+                
+                <div class="match-card">
+                    <div class="match-info">
+                        <span class="match-status status-scheduled">📅 15.02.2026</span>
+                        <div class="match-teams">Зенит-М vs Ростов-М</div>
+                        <div class="match-meta">🏆 Регулярный сезон | 🏟️ СК "Сокол" | 15.02.2026, 18:30</div>
+                    </div>
+                    <div class="match-score">
+                        <div class="score">-:-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <h2>✅ Завершённые матчи</h2>
+            <table class="matches-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Матч</th>
+                        <th>Счёт</th>
+                        <th>Турнир</th>
+                        <th>Стадион</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12.02.2026</td>
+                        <td><strong>Москва-1</strong> vs Спартак-М</td>
+                        <td><strong>3:2</strong></td>
+                        <td>Чемпионат Москвы</td>
+                        <td>СК "Олимпийский"</td>
+                        <td><span class="match-status status-finished">Завершён</span></td>
+                    </tr>
+                    <tr>
+                        <td>11.02.2026</td>
+                        <td>ЦСКА-М vs <strong>Динамо-М</strong></td>
+                        <td><strong>1:4</strong></td>
+                        <td>Кубок Москвы</td>
+                        <td>ФОК "Зоркий"</td>
+                        <td><span class="match-status status-finished">Завершён</span></td>
+                    </tr>
+                    <tr>
+                        <td>10.02.2026</td>
+                        <td><strong>Локомотив-М</strong> vs Торпедо-М</td>
+                        <td><strong>2:0</strong></td>
+                        <td>Регулярный сезон</td>
+                        <td>СК "Лужники"</td>
+                        <td><span class="match-status status-finished">Завершён</span></td>
+                    </tr>
+                    <tr>
+                        <td>09.02.2026</td>
+                        <td>Рубин-М vs <strong>Зенит-М</strong></td>
+                        <td><strong>1:3</strong></td>
+                        <td>Чемпионат Москвы</td>
+                        <td>ФОК "Янтарь"</td>
+                        <td><span class="match-status status-finished">Завершён</span></td>
+                    </tr>
+                    <tr>
+                        <td>08.02.2026</td>
+                        <td><strong>Ростов-М</strong> vs Сочи-М</td>
+                        <td><strong>2:2</strong></td>
+                        <td>Кубок Москвы</td>
+                        <td>СК "Сокол"</td>
+                        <td><span class="match-status status-finished">Завершён</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p style="margin-top: 20px; color: #64748b; font-size: 14px;">
+                📌 Всего матчей в сообществе: <strong>412</strong> | Показано: <strong>5</strong>
+            </p>
+        </div>
+    </div>
+    
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <p>&copy; 2026 MosFoot - Футбольное статистическое сообщество</p>
+    </footer>
+</body>
+</html>
